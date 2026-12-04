@@ -1,0 +1,7 @@
+"analysis_id"	"batch"	"panel_label"	"control_condition"	"treated_condition"	"call_column"
+"B4_TOB_0.025_T1"	"b4"	"TOB 0.025 (B4)"	"None_0_T1 - None_0_T0"	"TOB_0.025_T1 - None_0_T0"	"TOB_0.025_call"
+"B4_TOB_0.1_T1"	"b4"	"TOB 0.1 (B4)"	"None_0_T1 - None_0_T0"	"TOB_0.1_T1 - None_0_T0"	"TOB_0.1_call"
+"B1_TOB_0.4_T1"	"b1"	"TOB 0.4 (B1)"	"None_0_T1 - None_0_T0"	"TOB_0.4_T1 - None_0_T0"	"TOB_0.4_call"
+"B4_TOB_1_T1"	"b4"	"TOB 1 (B4)"	"None_0_T1 - None_0_T0"	"TOB_1_T1 - None_0_T0"	"TOB_1_call"
+"B1_TOB_0.4_T2"	"b1"	"TOB 0.4 T2 (B1)"	"None_0_T2 - None_0_T0"	"TOB_0.4_T2 - None_0_T0"	"TOB_T2_call"
+"B2_AMK_2_T1"	"b2"	"AMK 2 (B2)"	"None_0_T1 - None_0_T0"	"AMK_2_T1 - None_0_T0"	"AMK_call"
