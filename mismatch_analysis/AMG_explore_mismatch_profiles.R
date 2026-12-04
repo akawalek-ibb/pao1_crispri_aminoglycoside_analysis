@@ -72,14 +72,17 @@ SAVE_DPI <- 300  # PNG resolution; SVG and PDF remain vector graphics.
 # Defaults: B1 TOB interaction and untreated B1 repression–fitness profiles.
 # Display order follows comparison_order in the manifest, not the selection order.
 COMPARISON_IDS_TO_PLOT <- c(
-  "B1_TOB_0.4_T1_vs_None_T1",
-  "B1_None_T1_vs_T0"
+  "B2_None_T1_vs_T0",
+  "B4_None_T1_vs_T0",
+  "B2_AMK_2_T1_vs_T0",
+  "B4_TOB_1_T1_vs_T0"
 )
+
 
 # Rows from top to bottom. Edit this vector to explore other genes.
 # Gene names or PAO1 locus IDs are accepted; matching is case-sensitive.
 # Use atpI (capital I) and tpiA (lower-case t), as in the annotation.
-genes_ex <- c("atpI", "tpiA", "ftsZ", "ftsK")
+genes_ex <- c("ccmC", "ccmH", "rpmF", "ftsK")
 
 gene_facet_labeller <- ggplot2::as_labeller(
   stats::setNames(
@@ -102,22 +105,37 @@ INCLUDE_CONTROL_COMPARISONS <- TRUE
 # TOB 0.025, TOB 0.1, TOB 0.4, TOB 1,
 # TOB T2, AMK, then FBS.
 comparison_manifest <- tibble::tribble(
-  ~comparison_id,                    ~batch, ~raw_condition,                         ~display_label,          ~comparison_class, ~comparison_order,
-  "B4_TOB_0.025_T1_vs_None_T1",      "b4",   "TOB_0.025_T1 - None_0_T1",             "TOB 0.025\nvs untreated T1", "treatment",         1,
-  "B4_TOB_0.1_T1_vs_None_T1",        "b4",   "TOB_0.1_T1 - None_0_T1",               "TOB 0.1\nvs untreated T1",   "treatment",         2,
-  "B1_TOB_0.4_T1_vs_None_T1",        "b1",   "TOB_0.4_T1 - None_0_T1",               "TOB 0.4\nvs untreated T1",   "treatment",         3,
-  "B4_TOB_1_T1_vs_None_T1",          "b4",   "TOB_1_T1 - None_0_T1",                 "TOB 1\nvs untreated T1",     "treatment",         4,
-  "B1_TOB_0.4_T2_vs_None_T2",        "b1",   "TOB_0.4_T2 - None_0_T2",               "TOB 0.4 T2\nvs untreated T2", "treatment",         5,
-  "B2_AMK_2_T1_vs_None_T1",          "b2",   "AMK_2_T1 - None_0_T1",                 "AMK 2\nvs untreated T1",     "treatment",         6,
-  # "B3_FBS_60_T1_vs_None_T1",         "b3",   "FBS_60_T1 - None_0_T1",                "FBS 60",                "treatment",         7,
-  #"B3_FBS_60_T1_vs_None_T0",         "b3",   "FBS_60_T1 - None_0_T0",                "FBS 60 vs T0",                "treatment",         7,
-  "B1_None_T1_vs_T0",                "b1",   "None_0_T1 - None_0_T0",                "B1 control T1 vs T0",   "control",         101
-  # "B1_None_T2_vs_T0",                "b1",   "None_0_T2 - None_0_T0",                "B1 control T2 vs T0",   "control",         102,
-  # "B2_None_T1_vs_T0",                "b2",   "None_0_T1 - None_0_T0",                "B2 control T1 vs T0",   "control",         103,
-  # "B3_None_T1_vs_T0",                "b3",   "None_0_T1 - None_0_T0",                "B3 control T1 vs T0",   "control",         104,
-  # "B4_None_T1_vs_T0",                "b4",   "None_0_T1 - None_0_T0",                "B4 control T1 vs T0",   "control",         105
+  ~comparison_id,                 ~batch, ~raw_condition,             ~display_label,                   ~comparison_class, ~comparison_order,
+  
+  # Antibiotic vs matched untreated culture
+  "B4_TOB_0.025_T1_vs_None_T1",   "b4",   "TOB_0.025_T1 - None_0_T1", "TOB 0.025\nvs untreated T1",     "treatment",         1L,
+  "B4_TOB_0.1_T1_vs_None_T1",     "b4",   "TOB_0.1_T1 - None_0_T1",   "TOB 0.1\nvs untreated T1",       "treatment",         2L,
+  "B1_TOB_0.4_T1_vs_None_T1",     "b1",   "TOB_0.4_T1 - None_0_T1",   "TOB 0.4\nvs untreated T1",       "treatment",         3L,
+  "B4_TOB_1_T1_vs_None_T1",       "b4",   "TOB_1_T1 - None_0_T1",     "TOB 1\nvs untreated T1",         "treatment",         4L,
+  "B1_TOB_0.4_T2_vs_None_T2",     "b1",   "TOB_0.4_T2 - None_0_T2",   "TOB 0.4 T2\nvs untreated T2",    "treatment",         5L,
+  "B2_AMK_2_T1_vs_None_T1",       "b2",   "AMK_2_T1 - None_0_T1",     "AMK 2\nvs untreated T1",         "treatment",         6L,
+  
+  # Antibiotic vs T0
+  "B4_TOB_0.025_T1_vs_T0",        "b4",   "TOB_0.025_T1 - None_0_T0", "TOB 0.025 T1\nvs T0",            "treatment",        11L,
+  "B4_TOB_0.1_T1_vs_T0",          "b4",   "TOB_0.1_T1 - None_0_T0",   "TOB 0.1 T1\nvs T0",              "treatment",        12L,
+  "B1_TOB_0.4_T1_vs_T0",          "b1",   "TOB_0.4_T1 - None_0_T0",   "TOB 0.4 T1\nvs T0",              "treatment",        13L,
+  "B4_TOB_1_T1_vs_T0",            "b4",   "TOB_1_T1 - None_0_T0",     "TOB 1 T1\nvs T0",                "treatment",        14L,
+  "B1_TOB_0.4_T2_vs_T0",          "b1",   "TOB_0.4_T2 - None_0_T0",   "TOB 0.4 T2\nvs T0",              "treatment",        15L,
+  "B2_AMK_2_T1_vs_T0",            "b2",   "AMK_2_T1 - None_0_T0",     "AMK 2 T1\nvs T0",                "treatment",        16L,
+  
+  # Serum and the TOB time comparison
+  "B3_FBS_60_T1_vs_None_T1",      "b3",   "FBS_60_T1 - None_0_T1",    "FBS 60% T1\nvs untreated T1",    "treatment",        21L,
+  "B3_FBS_60_T1_vs_T0",           "b3",   "FBS_60_T1 - None_0_T0",    "FBS 60% T1\nvs T0",              "treatment",        22L,
+  "B1_TOB_0.4_T2_vs_TOB_0.4_T1",  "b1",   "TOB_0.4_T2 - TOB_0.4_T1",  "TOB 0.4 T2\nvs TOB 0.4 T1",     "treatment",        23L,
+  
+  # Untreated MH comparisons
+  "B1_None_T1_vs_T0",             "b1",   "None_0_T1 - None_0_T0",    "B1 control T1 vs T0",           "control",         101L,
+  "B1_None_T2_vs_T0",             "b1",   "None_0_T2 - None_0_T0",    "B1 control T2 vs T0",           "control",         102L,
+  "B2_None_T1_vs_T0",             "b2",   "None_0_T1 - None_0_T0",    "B2 control T1 vs T0",           "control",         103L,
+  "B3_None_T1_vs_T0",             "b3",   "None_0_T1 - None_0_T0",    "B3 control T1 vs T0",           "control",         104L,
+  "B4_None_T1_vs_T0",             "b4",   "None_0_T1 - None_0_T0",    "B4 control T1 vs T0",           "control",         105L,
+  "B1_None_T2_vs_T1",             "b1",   "None_0_T2 - None_0_T1",    "B1 control T2 vs T1",           "control",         106L
 )
-
 comparison_manifest_selected <- comparison_manifest %>%
   dplyr::filter(
     comparison_class == "treatment" |
